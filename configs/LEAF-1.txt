@@ -1,0 +1,236 @@
+Current configuration : 1842 bytes
+version 15.0
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service <removed>
+hostname LEAF-1
+<removed>
+username operator privilege 15 <removed>
+ip domain-name datacenter.example
+ip routing
+vlan 10
+ name USERS
+vlan 20
+ name VOICE
+vlan 30
+ name CCTV
+vlan 40
+ name VISITOR
+vlan 99
+ name MANAGEMENT
+vlan 110
+ name TENANT-A
+!
+interface TenGigabitEthernet1/0/1
+ no shutdown
+ ip address 10.0.0.2 255.255.255.252
+!
+interface TenGigabitEthernet1/0/2
+ no shutdown
+ ip address 10.0.0.6 255.255.255.252
+!
+interface TenGigabitEthernet1/0/3
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/4
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/5
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/6
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/7
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/8
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/9
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/10
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/11
+ description SRV-1
+ no shutdown
+ switchport access vlan 110
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface TenGigabitEthernet1/0/12
+ description SRV-2
+ no shutdown
+ switchport access vlan 110
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface TenGigabitEthernet1/0/13
+ description SRV-3
+ no shutdown
+ switchport access vlan 110
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface TenGigabitEthernet1/0/14
+ description SRV-4
+ no shutdown
+ switchport access vlan 110
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface TenGigabitEthernet1/0/15
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/16
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/17
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/18
+ no shutdown
+ switchport trunk allowed vlan 10,20,30,40,99
+ switchport mode trunk
+!
+interface TenGigabitEthernet1/0/19
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/20
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/21
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/22
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/23
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/24
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet0/0
+ no shutdown
+ ip address 10.1.199.13 255.255.255.0
+!
+interface Console
+ no shutdown
+ switchport mode access
+!
+interface Loopback0
+ no shutdown
+ ip address 10.255.0.3 255.255.255.255
+!
+interface Vlan110
+ no shutdown
+ ip address 10.1.110.1 255.255.255.0
+ ip access-group TENANT-IN in
+!
+interface Vlan10
+ no shutdown
+ ip address 10.1.10.1 255.255.255.0
+ ip access-group USER-IN in
+!
+interface Vlan20
+ no shutdown
+ ip address 10.1.20.1 255.255.255.0
+ ip access-group VOICE-IN in
+!
+interface Vlan30
+ no shutdown
+ ip address 10.1.30.1 255.255.255.0
+ ip access-group CAM-IN in
+!
+interface Vlan40
+ no shutdown
+ ip address 10.1.40.1 255.255.255.0
+ ip access-group GUEST-IN in
+!
+interface Vlan99
+ no shutdown
+ ip address 10.1.99.1 255.255.255.0
+!
+interface Vlan1
+ shutdown
+!
+spanning-tree mode rapid-pvst
+!
+spanning-tree vlan 10,20,30,40,99,110 priority 4096
+!
+ip dhcp pool VISITOR
+ network 10.1.40.0 255.255.255.0
+ default-router 10.1.40.1
+ dns-server 1.1.1.1
+ lease 1
+router ospf 1
+ network 10.0.0.0 0.0.0.255 area 0
+ network 10.255.0.3 0.0.0.0 area 0
+ network 10.1.110.0 0.0.0.255 area 0
+ network 10.1.10.0 0.0.0.255 area 0
+ network 10.1.20.0 0.0.0.255 area 0
+ network 10.1.30.0 0.0.0.255 area 0
+ network 10.1.40.0 0.0.0.255 area 0
+ network 10.1.99.0 0.0.0.255 area 0
+ passive-interface Vlan110
+ passive-interface Vlan10
+ passive-interface Vlan20
+ passive-interface Vlan30
+ passive-interface Vlan40
+ passive-interface Vlan99
+ router-id 10.255.0.3
+ntp server 10.1.113.10
+logging trap 6
+logging host 10.1.113.10
+aaa new-model
+aaa authentication login default local
+access-list TENANT-IN permit ip any host 10.1.113.10
+access-list TENANT-IN deny ip any 10.0.0.0 0.255.255.255
+access-list TENANT-IN deny ip any 172.16.0.0 0.15.255.255
+access-list TENANT-IN deny ip any 192.168.0.0 0.0.255.255
+access-list TENANT-IN permit ip any any
+access-list GUEST-IN permit udp any any eq 67
+access-list GUEST-IN deny ip any 10.0.0.0 0.255.255.255
+access-list GUEST-IN deny ip any 172.16.0.0 0.15.255.255
+access-list GUEST-IN deny ip any 192.168.0.0 0.0.255.255
+access-list GUEST-IN permit ip any any
+access-list CAM-IN permit ip any host 10.1.113.10
+access-list CAM-IN deny ip any any
+access-list VOICE-IN permit ip any host 10.1.113.10
+access-list VOICE-IN deny ip any any
+access-list USER-IN permit ip any host 10.1.113.10
+access-list USER-IN deny ip any 10.0.0.0 0.255.255.255
+access-list USER-IN deny ip any 172.16.0.0 0.15.255.255
+access-list USER-IN deny ip any 192.168.0.0 0.0.255.255
+access-list USER-IN permit ip any any
+access-list VTY-MGMT permit 10.1.199.250 0.0.0.0
+line vty 0 15
+ access-class VTY-MGMT in
+ exec-timeout 10 0
+ login authentication default
+ transport input ssh
+end

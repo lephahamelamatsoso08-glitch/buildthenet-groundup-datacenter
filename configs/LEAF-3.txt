@@ -1,0 +1,165 @@
+Current configuration : 1842 bytes
+version 15.0
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service <removed>
+hostname LEAF-3
+<removed>
+username operator privilege 15 <removed>
+ip domain-name datacenter.example
+ip routing
+vlan 112
+ name BACKUP
+!
+interface TenGigabitEthernet1/0/1
+ no shutdown
+ ip address 10.0.0.18 255.255.255.252
+!
+interface TenGigabitEthernet1/0/2
+ no shutdown
+ ip address 10.0.0.22 255.255.255.252
+!
+interface TenGigabitEthernet1/0/3
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/4
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/5
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/6
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/7
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/8
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/9
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/10
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/11
+ description SRV-9
+ no shutdown
+ switchport access vlan 112
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface TenGigabitEthernet1/0/12
+ description SRV-10
+ no shutdown
+ switchport access vlan 112
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface TenGigabitEthernet1/0/13
+ description SRV-11
+ no shutdown
+ switchport access vlan 112
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface TenGigabitEthernet1/0/14
+ description SRV-12
+ no shutdown
+ switchport access vlan 112
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface TenGigabitEthernet1/0/15
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/16
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/17
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/18
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/19
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/20
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/21
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/22
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/23
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/0/24
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet0/0
+ no shutdown
+ ip address 10.1.199.15 255.255.255.0
+!
+interface Console
+ no shutdown
+ switchport mode access
+!
+interface Loopback0
+ no shutdown
+ ip address 10.255.0.5 255.255.255.255
+!
+interface Vlan112
+ no shutdown
+ ip address 10.1.112.1 255.255.255.0
+!
+interface Vlan1
+ shutdown
+!
+spanning-tree mode rapid-pvst
+!
+spanning-tree vlan 112 priority 4096
+router ospf 1
+ network 10.0.0.0 0.0.0.255 area 0
+ network 10.255.0.5 0.0.0.0 area 0
+ network 10.1.112.0 0.0.0.255 area 0
+ passive-interface Vlan112
+ router-id 10.255.0.5
+ntp server 10.1.113.10
+logging trap 6
+logging host 10.1.113.10
+aaa new-model
+aaa authentication login default local
+access-list VTY-MGMT permit 10.1.199.250 0.0.0.0
+line vty 0 15
+ access-class VTY-MGMT in
+ exec-timeout 10 0
+ login authentication default
+ transport input ssh
+end

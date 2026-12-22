@@ -1,0 +1,164 @@
+Current configuration : 1842 bytes
+version 15.0
+service timestamps debug datetime msec
+service timestamps log datetime msec
+hostname OOB
+no ip routing
+vlan 199
+ name OOB
+!
+interface GigabitEthernet1/0/1
+ description SPINE-1
+ no shutdown
+ switchport access vlan 199
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/2
+ description SPINE-2
+ no shutdown
+ switchport access vlan 199
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/3
+ description LEAF-1
+ no shutdown
+ switchport access vlan 199
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/4
+ description LEAF-2
+ no shutdown
+ switchport access vlan 199
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/5
+ description LEAF-3
+ no shutdown
+ switchport access vlan 199
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/6
+ description LEAF-4
+ no shutdown
+ switchport access vlan 199
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/7
+ description JUMP
+ no shutdown
+ switchport access vlan 199
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/8
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/9
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/10
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/11
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/12
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/13
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/14
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/15
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/16
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/17
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/18
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/19
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/20
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/21
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/22
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/23
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/24
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/1/1
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/1/2
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/1/3
+ no shutdown
+ switchport mode access
+!
+interface TenGigabitEthernet1/1/4
+ no shutdown
+ switchport mode access
+!
+interface Console
+ no shutdown
+ switchport mode access
+!
+interface Vlan199
+ no shutdown
+ ip address 10.1.199.1 255.255.255.0
+!
+interface Vlan1
+ shutdown
+!
+spanning-tree mode rapid-pvst
+!
+spanning-tree vlan 199 priority 4096
+end
